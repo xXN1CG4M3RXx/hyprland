@@ -1,1 +1,1 @@
-socat
+# No external packages needed anymore (dock handling is pure Lua now)

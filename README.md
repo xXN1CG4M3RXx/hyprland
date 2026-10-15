@@ -10,6 +10,7 @@
     /config/binds.lua -> all keybinds are set here
     /config/colors.lua -> color theme definitions
     /config/decorations.lua -> basic decoration settings
+    /config/dock.lua -> built-in panel on/off for docked (KVM) + lid state (laptop only)
     /config/environment.lua -> main environment settings
     /config/inputs.lua -> touchpad configuration (laptop)
     /config/misc.lua -> miscellanious settings
