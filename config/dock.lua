@@ -6,9 +6,10 @@
 --   * lid open, or no external monitors connected
 --       -> built-in panel enabled
 --
--- The no-sleep-while-plugged-in part is handled by systemd-logind
--- (HandleLidSwitch=ignore in /etc/systemd/logind.conf); nothing here
--- suspends the machine.
+-- Sleep behaviour on lid close is handled by systemd-logind, not Hyprland:
+-- /etc/systemd/logind.conf -> HandleLidSwitch=suspend (on battery),
+-- HandleLidSwitchExternalPower=ignore (stay awake when plugged in),
+-- HandleLidSwitchDocked=ignore (stay awake when docked, e.g. KVM).
 --
 -- On desktops (no internal panel) everything in this file is an inert
 -- no-op, so the same config can be synced to a PC.

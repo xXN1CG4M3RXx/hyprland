@@ -19,3 +19,17 @@
     /config/windowrules.lua -> rules for window behaviour (floating/tiling etc.)
     /config/workspaces.lua -> workspace settigns
 ```
+
+## System settings (laptop, outside this repo)
+
+Lid close behaviour lives in systemd-logind, not in the Hyprland config
+(`/etc/systemd/logind.conf`, under `[Login]`):
+
+```ini
+HandleLidSwitch=suspend              # sleep on lid close when on battery
+HandleLidSwitchExternalPower=ignore  # stay awake on lid close when plugged in
+HandleLidSwitchDocked=ignore         # stay awake on lid close when docked (KVM)
+```
+
+Restart with `sudo systemctl restart systemd-logind` after editing.
+The desktop has no lid, so nothing to configure there.
