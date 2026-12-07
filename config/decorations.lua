@@ -1,10 +1,10 @@
--- Look and feel configuration
+-- Look and feel configuration (macOS-like, reworked Dec 2026)
 
 hl.config({
     general = {
-        gaps_in = 3,
-        gaps_out = 8,
-        border_size = 2,
+        gaps_in = 4,
+        gaps_out = 10,
+        border_size = 1,
         extend_border_grab_area = 10,
         resize_on_border = true,
         col = {
@@ -33,14 +33,20 @@ hl.config({
     },
     decoration = {
         dim_special = 0.3,
-        rounding = 10,
-        active_opacity = 0.95,
-        inactive_opacity = 0.85,
+        rounding = 14,
+        active_opacity = 0.97,
+        inactive_opacity = 0.9,
         fullscreen_opacity = 1,
         blur = {
             size = 5,
             passes = 4,
             special = true,
+        },
+        shadow = {
+            enabled = true,
+            range = 12,
+            render_power = 2,
+            color = "rgba(00000055)",
         },
     },
 })

@@ -1,4 +1,5 @@
--- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
+-- macOS-like curves and animations (reworked Dec 2026)
+-- see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 
 -- Default beziers
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
@@ -13,8 +14,8 @@ hl.curve("easy",           { type = "spring", mass = 1, stiffness = 500, dampeni
 hl.curve("rubber",         { type = "spring", mass = 1, stiffness = 200,  dampening = 15 })
 
 -- Animations
-hl.animation({ leaf = "global",              enabled = true, speed = 3, bezier = "quick"                 })
-hl.animation({ leaf = "windows",             enabled = true, speed = 3, spring = "easy",  style = "slide" })
-hl.animation({ leaf = "workspaces",          enabled = true, speed = 5, bezier = "quick", style = "slide" })
+hl.animation({ leaf = "global",              enabled = true, speed = 4, bezier = "quick"                 })
+hl.animation({ leaf = "windows",             enabled = true, speed = 4, spring = "easy",  style = "popin" })
+hl.animation({ leaf = "workspaces",          enabled = true, speed = 6, bezier = "quick", style = "slide" })
 hl.animation({ leaf = "specialWorkspaceIn",  enabled = true, speed = 2, bezier = "quick", style = "slide top"})
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 2, bezier = "quick", style = "slide bottom"})
