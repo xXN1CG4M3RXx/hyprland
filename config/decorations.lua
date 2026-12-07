@@ -3,7 +3,7 @@
 hl.config({
     general = {
         gaps_in = 4,
-        gaps_out = 10,
+        gaps_out = 8, -- matches the bar's side margins so tiled windows align with the notch bar
         border_size = 1,
         extend_border_grab_area = 10,
         resize_on_border = true,
