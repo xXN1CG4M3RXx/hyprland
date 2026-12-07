@@ -14,11 +14,5 @@ require("config.dock")
 require("config.windowrules")
 require("config.workspaces")
 
--- Make all windows float by default
-hl.window_rule({
-  match = {
-    class = ".*"
-  },
-  float = true
-})
+-- Tiling by default; the terminal (kitty) floats via config/windowrules.lua
 

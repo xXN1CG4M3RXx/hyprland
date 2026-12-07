@@ -3,6 +3,9 @@
 -- Generic floating position
 hl.window_rule({ match = { float = true }, center = true, persistent_size = true })
 
+-- Terminal floats (tiling by default, the terminal is the exception)
+hl.window_rule({ match = { class = "^(kitty)$" }, float = true })
+
 -- Picture-in-Picture
 hl.window_rule({
     match             = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
