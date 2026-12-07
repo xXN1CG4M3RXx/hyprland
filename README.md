@@ -1,35 +1,48 @@
-# My Hyprland Config
+# Hyprland Config
 
-## What you will find
+A clean, macOS-inspired Hyprland setup: tiling by default, a floating
+terminal, wallpaper-driven window borders, and smooth spring animations.
 
-```markdown
-/hyprland.lua -> Main Config file
-/config/ -> Subfolder of different configs (for cleaner structure)
-    /config/animations.lua -> config for all animation related settings
-    /config/autostart.lua -> all autostart applications are defined here
-    /config/binds.lua -> all keybinds are set here
-    /config/colors.lua -> color theme definitions
-    /config/decorations.lua -> basic decoration settings
-    /config/dock.lua -> built-in panel on/off for docked (KVM) + lid state (laptop only)
-    /config/environment.lua -> main environment settings
-    /config/inputs.lua -> touchpad configuration (laptop)
-    /config/misc.lua -> miscellanious settings
-    /config/monitors.lua -> monitor settings (layout, resolution, refreshrate etc.)
-    /config/variables.lua -> definitions for config wide variables
-    /config/windowrules.lua -> rules for window behaviour (floating/tiling etc.)
-    /config/workspaces.lua -> workspace settigns
+## Structure
+
+```
+hyprland.lua          -> entry point (requires the modules below)
+config/
+  animations.lua      -> curves, springs, window/workspace animations
+  autostart.lua       -> apps started with the compositor
+  binds.lua           -> keybindings
+  colors.lua          -> window border colors (wallpaper accent)
+  decorations.lua     -> gaps, borders, rounding, blur, shadows
+  dock.lua            -> dynamic monitor/panel handling
+  environment.lua     -> env vars (UWSM handles most)
+  inputs.lua          -> input + touchpad gestures
+  misc.lua            -> layout, swallow, misc options
+  monitors.lua        -> monitor layout
+  variables.lua       -> shared variables (apps, workspaces)
+  windowrules.lua     -> per-app window rules
+  workspaces.lua      -> workspace rules
 ```
 
-## System settings (laptop, outside this repo)
+## Key behaviors
 
-Lid close behaviour lives in systemd-logind, not in the Hyprland config
-(`/etc/systemd/logind.conf`, under `[Login]`):
+- **Tiling by default** — windows tile; the terminal (kitty) is the one
+  floating exception (see `config/windowrules.lua`).
+- **Borders follow the wallpaper** — `config/colors.lua` reads the accent
+  color from the GTK CSS that [noctalia](https://noctalia.dev) generates
+  from the current wallpaper, and shades it for active/inactive borders.
+  Noctalia triggers a `hyprctl reload` on palette changes (see the
+  `[hooks]` section in the noctalia config), so borders update
+  automatically. Without noctalia, a neutral fallback palette is used.
+- **Notch-bar alignment** — outer window gaps match the bar's side margins,
+  so tiled windows line up with the top bar.
 
-```ini
-HandleLidSwitch=suspend              # sleep on lid close when on battery
-HandleLidSwitchExternalPower=ignore  # stay awake on lid close when plugged in
-HandleLidSwitchDocked=ignore         # stay awake on lid close when docked (KVM)
-```
+## Requirements
 
-Restart with `sudo systemctl restart systemd-logind` after editing.
-The desktop has no lid, so nothing to configure there.
+- Hyprland with Lua config support (0.5x+)
+- [noctalia](https://noctalia.dev) for wallpaper-driven accent colors
+  (optional — falls back to a neutral palette)
+
+## Notes
+
+- This is a Lua-based config (`hyprland.lua`), not `hyprland.conf`.
+- `hyprctl reload` re-reads everything, including the wallpaper accent.
