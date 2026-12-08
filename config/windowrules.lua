@@ -5,6 +5,8 @@ hl.window_rule({ match = { float = true }, center = true, persistent_size = true
 
 -- Terminal floats (tiling by default, the terminal is the exception)
 hl.window_rule({ match = { class = "^(kitty)$" }, float = true })
+-- Open kitty at its configured size (120x30 cells), not the last-used size
+hl.window_rule({ match = { class = "^(kitty)$" }, persistent_size = false })
 
 -- Picture-in-Picture
 hl.window_rule({
